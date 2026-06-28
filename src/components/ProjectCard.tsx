@@ -9,14 +9,20 @@ interface ProjectCardProps {
   architecture: string[];
   demoUrl?: string;
   githubUrl?: string;
+  imageUrl?: string;
 }
 
 export default function ProjectCard({ title, description, features, tech, architecture, demoUrl, githubUrl }: ProjectCardProps) {
   return (
     <motion.article
       whileHover={{ y: -8 }}
-      className="glass-card group p-6 rounded-3xl border border-white/10 shadow-glow transition-transform duration-300"
+      className="glass-card group overflow-hidden rounded-3xl border border-white/10 shadow-glow transition-transform duration-300"
     >
+      {imageUrl && (
+          <div className="h-44 w-full overflow-hidden bg-black/5">
+            <img src={imageUrl} alt={title} className="w-full h-full object-cover" />
+          </div>
+        )}
       <div className="mb-4 flex items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/80">Featured Project</p>
@@ -80,6 +86,22 @@ export default function ProjectCard({ title, description, features, tech, archit
           </div>
         ))}
       </div>
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <div />
+          <div className="flex gap-3">
+            {demoUrl ? (
+              <a href={demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-sky-500/10 px-3 py-2 text-sm font-medium text-sky-300 hover:bg-sky-500/20">
+                <FaExternalLinkAlt /> Live Demo
+              </a>
+            ) : null}
+
+            {githubUrl ? (
+              <a href={githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-2xl border border-sky-400/20 bg-white/3 px-3 py-2 text-sm font-medium text-sky-100 hover:bg-white/5">
+                <FaGithub /> Code
+              </a>
+            ) : null}
+          </div>
+        </div>
     </motion.article>
   );
 }

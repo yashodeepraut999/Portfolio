@@ -22,47 +22,40 @@ const certifications = [
 
 const projects = [
   {
-    title: 'Cloud Cost Optimization Platform (AWS)',
-    description: 'A cloud platform that analyzes AWS resource utilization and recommends cost-saving opportunities by identifying idle EC2 instances, unattached EBS volumes, underutilized resources, and storage inefficiencies.',
-    features: [
-      'AWS Cost Explorer Integration',
-      'EC2 Monitoring',
-      'S3 Storage Analysis',
-      'Lambda Cost Tracking',
-      'CloudWatch Metrics',
-      'Recommendation Engine',
-      'Interactive Dashboard',
-      'Savings Reports',
-    ],
-    architecture: ['CloudWatch → AWS Lambda → Python Processing → Amazon RDS → React Dashboard'],
-    tech: ['AWS', 'Python', 'Lambda', 'CloudWatch', 'EC2', 'S3', 'RDS', 'React', 'Node.js', 'Express'],
+    title: 'cloud-traffic-management',
+    description: 'Cloud-based traffic management system with analytics and live dashboards.',
+    features: ['Traffic Prediction', 'Vehicle Count Analytics', 'Real-Time Dashboard'],
+    architecture: ['IoT → Stream Processing → Cloud Storage → Dashboard'],
+    tech: ['Node.js', 'React', 'AWS'],
+    githubUrl: 'https://github.com/yashodeepraut999/cloud-traffic-management',
+    imageUrl: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=60',
   },
   {
-    title: 'Real-Time Log Monitoring & Alerting System (Google Cloud)',
-    description: 'A cloud-native monitoring platform that processes application logs in real time, detects anomalies, generates alerts, and visualizes analytics.',
-    features: ['Real-Time Log Processing', 'Streaming Pipeline', 'Cloud Monitoring', 'Alert System', 'Dashboard Analytics'],
-    architecture: ['Application Logs → Google Pub/Sub → Google Dataflow → BigQuery → Looker Studio Dashboard'],
-    tech: ['Google Cloud', 'Pub/Sub', 'Dataflow', 'BigQuery', 'Python', 'Apache Beam', 'Looker Studio'],
-    demoUrl: 'https://example.com/log-monitoring-demo',
-    githubUrl: 'https://github.com/yashodeepraut/log-monitoring',
+    title: 'E-Grampanchayat',
+    description: 'Digital governance platform for village services, complaints, and notices.',
+    features: ['Citizen Portal', 'Admin Dashboard', 'Payments & Certificates'],
+    architecture: ['Frontend → API → Database'],
+    tech: ['Node.js', 'Express', 'MongoDB'],
+    githubUrl: 'https://github.com/yashodeepraut999/E-Grampanchayat',
+    imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=60',
   },
   {
-    title: 'Cloud-Based Traffic Management System',
-    description: 'An intelligent cloud-based system that monitors vehicle traffic, analyzes congestion, predicts traffic density, and provides insights using cloud analytics.',
-    features: ['Traffic Prediction', 'Vehicle Count Analytics', 'Real-Time Dashboard', 'Cloud Data Storage', 'Data Visualization', 'AWS Cloud Deployment'],
-    architecture: ['IoT Inputs → Streaming Data → Cloud Data Lake → Analytics Layer → Dashboard'],
-    tech: ['Python', 'AWS', 'HTML', 'CSS', 'JavaScript', 'Data Analytics'],
-    demoUrl: 'https://example.com/traffic-management-demo',
-    githubUrl: 'https://github.com/yashodeepraut/traffic-management',
+    title: 'cloud-cost-optimization-platform',
+    description: 'Platform to analyze cloud usage and recommend cost-saving opportunities.',
+    features: ['Cost Analysis', 'Recommendations', 'Reporting'],
+    architecture: ['Telemetry → Analysis → Recommendations → Dashboard'],
+    tech: ['Python', 'AWS', 'React'],
+    githubUrl: 'https://github.com/yashodeepraut999/cloud-cost-optimization-platform',
+    imageUrl: 'https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1200&q=60',
   },
   {
-    title: 'E-Gram Panchayat Management System',
-    description: 'A digital governance platform that enables citizens to access village services online, manage complaints, tax payments, certificates, notices, and administrative activities.',
-    features: ['Citizen Login', 'Complaint Management', 'Tax Payment', 'Certificates', 'Notice Board', 'Village Information', 'Admin Dashboard', 'Responsive Design'],
-    architecture: ['User Interface → Node.js API → MongoDB → Admin Portal'],
-    tech: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'Node.js', 'Express', 'MongoDB', 'AWS'],
-    demoUrl: 'https://example.com/e-gram-demo',
-    githubUrl: 'https://github.com/yashodeepraut/e-gram-panchayat',
+    title: 'Portfolio',
+    description: 'This portfolio website showcasing projects, skills, and contact information.',
+    features: ['Responsive UI', 'Animations', 'Dark Mode'],
+    architecture: ['Vite → React → Tailwind'],
+    tech: ['React', 'TypeScript', 'Tailwind'],
+    githubUrl: 'https://github.com/yashodeepraut999/Portfolio',
+    imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=60',
   },
 ];
 
@@ -201,39 +194,13 @@ export default function App() {
               initial={{ opacity: 0, y: 32 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-sky-500/5 p-8 shadow-glow"
+              className="flex items-center justify-center"
             >
-              <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-sky-400/20 to-transparent" />
-              <div className="relative space-y-5">
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-                  <p className="text-sm uppercase tracking-[0.24em] text-sky-200/70">Featured Stats</p>
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-3xl bg-slate-950/10 p-4">
-                      <p className="text-3xl font-semibold text-white">4</p>
-                      <p className="mt-1 text-sm text-slate-200/70">Featured Projects</p>
-                    </div>
-                    <div className="rounded-3xl bg-slate-950/10 p-4">
-                      <p className="text-3xl font-semibold text-white">250+</p>
-                      <p className="mt-1 text-sm text-slate-200/70">GitHub Contributions</p>
-                    </div>
-                  </div>
+              <div className="relative">
+                <div className="rounded-full ring-8 ring-sky-500/10 shadow-2xl">
+                  <img src="/profile.png" alt="profile" className="w-80 h-80 rounded-full object-cover" />
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="glass-card rounded-3xl border border-white/10 p-5">
-                    <p className="text-sm uppercase tracking-[0.24em] text-sky-200/70">Location</p>
-                    <p className="mt-3 text-lg font-semibold text-white">Pune, Maharashtra</p>
-                  </div>
-                  <div className="glass-card rounded-3xl border border-white/10 p-5">
-                    <p className="text-sm uppercase tracking-[0.24em] text-sky-200/70">Availability</p>
-                    <p className="mt-3 text-lg font-semibold text-white">Open to Cloud / Data / Full Stack roles</p>
-                  </div>
-                </div>
-                <div className="rounded-3xl border border-white/10 bg-black/10 p-5">
-                  <p className="text-sm uppercase tracking-[0.24em] text-sky-200/70">Why hire me?</p>
-                  <p className="mt-3 text-slate-200/85">
-                    I bring modern UI design, cloud engineering skills, and strong problem solving to build data-rich applications for enterprise and startup teams.
-                  </p>
-                </div>
+                <div className="absolute inset-0 rounded-full blur-xl opacity-40 bg-gradient-to-r from-sky-500/30 to-violet-500/30" />
               </div>
             </motion.div>
           </div>
